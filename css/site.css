@@ -378,3 +378,63 @@ h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);
 @media (min-width:960px) and (max-width:1139px){.nav__links{display:none}}
 /* the drawer has Our sites; below 1420px the header row is already full */
 @media (min-width:960px) and (max-width:1419px){.nav__links .nmenu{display:none}}
+
+/* ---------- de-slop pass: flat gold on black, plain type, no decoration for its own sake ---------- */
+/* no scroll reveals: everything is simply there */
+[data-rv],[data-rv-stagger]>*,.ml>span{opacity:1;transform:none;transition:none}
+.menu__list li{opacity:1;transform:none}
+.menu.is-open .menu__list li{animation:none}
+/* no film grain / noise overlay */
+.grain{display:none!important}
+/* flat gold wordmark, no gradient text; brand name stays upright */
+.wordmark em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--gold);-webkit-text-fill-color:currentColor}
+.nav__brand b i,.menu__top .nav__brand b i{font-family:var(--font-display);font-style:normal;font-weight:800;letter-spacing:-.02em;margin-left:.3em;color:var(--gold)}
+/* no gold underline bar under every heading */
+h2::after{display:none}
+/* no glow on buttons, no blur on nav or hero panel */
+.btn{box-shadow:none}
+.btn--ghost{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.nav.is-solid{background:var(--ground);backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero__scrim{background:linear-gradient(to top,rgba(10,10,11,.97) 0%,rgba(10,10,11,.55) 45%,rgba(10,10,11,.2) 100%)}
+@media (max-width:767px){.hero:not(.hero--short) .hero__scrim{background:linear-gradient(to top,rgba(10,10,11,.97) 0%,rgba(10,10,11,.88) 56%,rgba(10,10,11,.5) 74%,rgba(10,10,11,.2) 100%)}}
+.hero__meta{backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero__meta div{background:var(--ground)}
+.close::after{background:linear-gradient(115deg,rgba(10,10,11,.92),rgba(10,10,11,.5) 60%,rgba(10,10,11,.4))}
+/* drawer: flat blocks, no radial glows, no hover lift, no chevrons */
+.menu__veil{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,11,.7)}
+.mcard--koi{background:#150F3A}.mcard--wc{background:#0A0A0B}
+.mq--a{background:var(--gold)}.mq--b{background:var(--panel)}
+.mq:hover,.mcard:hover,.nf__links a:hover{transform:none}
+.menu__list a,.mcard{grid-template-columns:1fr}
+.mq:hover,.mcard:hover{filter:brightness(1.12)}
+/* video cards and info blocks: flat, divided by rules instead of boxed */
+.vcard{background:none;border:0;border-bottom:1px solid rgba(231,184,74,.22)}
+.vcard__meta{padding:1.1rem 0 .9rem}
+.vcard__songs{padding:0 0 1.3rem}
+.vcard:hover .vcard__play{transform:translate(-50%,-50%)}
+.vcard:hover .ph img,.teamgrid .ph:hover img{transform:none}
+.reg{background:none;border:0;padding:0}
+.feed__side .side{background:none;border:0;border-radius:0;display:block;padding:1.4rem 0;border-top:1px solid rgba(231,184,74,.22)}
+.feed__side .side:first-child{border-top:0;padding-top:0}
+.feed__side .side h3{margin-bottom:.5rem}.feed__side .side p{color:var(--muted);margin-bottom:1rem}
+.nf__links{display:block}
+.nf__links li{border-top:1px solid var(--line)}
+.nf__links a{grid-template-columns:200px 1fr;align-items:baseline;padding:1.1rem 0;border:0;border-radius:0;background:none}
+@media (max-width:600px){.nf__links a{grid-template-columns:1fr}}
+/* song meta and video meta stack on their own lines (no dot separators) */
+.song span,.vcard__meta span{display:block}
+/* team roles: a ruled list, not a row of boxes */
+.roles{display:block;background:none;border-top:1px solid rgba(231,184,74,.22);border-bottom:0}
+.role{background:none;display:grid;gap:.4rem;padding:1.3rem 0;border-bottom:1px solid rgba(231,184,74,.22)}
+@media (min-width:800px){.role{grid-template-columns:220px 1fr;gap:2rem;align-items:baseline}}
+.songs{background:none;border:0;border-top:1px solid rgba(231,184,74,.22)}
+.song{background:none;border-bottom:1px solid rgba(231,184,74,.22);padding:1.2rem 0}
+@media (min-width:800px){.songs{column-gap:3rem}}
+/* FAQ toggle: plus that turns to minus, no arrow */
+.kfaq__item summary span{position:relative;background:none;transform:none!important}
+.kfaq__item summary span::before,.kfaq__item summary span::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--gold);transform:translate(-50%,-50%)}
+.kfaq__item summary span::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.kfaq__item[open] summary span{background:none;color:inherit}
+.kfaq__item[open] summary span::after{transform:translate(-50%,-50%) rotate(0)}
+/* footer links without separator dots */
+.foot__links{display:inline-flex;flex-wrap:wrap;gap:.4rem 1.4rem}
